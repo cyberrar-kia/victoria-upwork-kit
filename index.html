@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Victoria Ijezie — Upwork Profile Kit</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f0e0d;
+    --ink-2: #3a3732;
+    --ink-3: #7a766f;
+    --surface: #faf8f4;
+    --surface-2: #f0ece4;
+    --surface-3: #e4ddd0;
+    --gold: #b8822a;
+    --gold-light: #f0d9a8;
+    --gold-pale: #fdf5e4;
+    --accent: #1a3a5c;
+    --accent-light: #e8f0f8;
+    --border: rgba(15,14,13,0.1);
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  body {
+    font-family: var(--sans);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--ink);
+    color: var(--surface);
+    padding: 56px 48px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    border: 40px solid rgba(184,130,42,0.12);
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 200px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    border: 30px solid rgba(184,130,42,0.07);
+  }
+
+  .header-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 16px;
+  }
+
+  .header h1 {
+    font-family: var(--serif);
+    font-size: 42px;
+    line-height: 1.1;
+    margin-bottom: 8px;
+    color: #fff;
+  }
+
+  .header h1 em {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .header-sub {
+    font-size: 14px;
+    color: rgba(250,248,244,0.6);
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .header-sub span { display: flex; align-items: center; gap: 8px; }
+  .header-sub strong { color: rgba(250,248,244,0.9); }
+
+  .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  /* SECTION WRAPPER */
+  .section {
+    margin-top: 40px;
+  }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .section-num {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .section-label h2 {
+    font-family: var(--serif);
+    font-size: 22px;
+    color: var(--ink);
+  }
+
+  /* CARDS */
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 32px;
+  }
+
+  .card + .card { margin-top: 16px; }
+
+  .card-title {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .card-value {
+    font-family: var(--serif);
+    font-size: 20px;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  /* BIO CARD */
+  .bio-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .bio-tag {
+    background: var(--gold-pale);
+    border-bottom: 1px solid var(--gold-light);
+    padding: 10px 24px;
+    font-size: 12px;
+    color: var(--gold);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  .bio-body {
+    padding: 28px 32px;
+    white-space: pre-wrap;
+    font-size: 14.5px;
+    line-height: 1.8;
+    color: var(--ink-2);
+  }
+
+  .bio-body strong { color: var(--ink); font-weight: 600; }
+
+  /* SKILLS GRID */
+  .skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .skill-tag {
+    background: var(--surface-2);
+    border: 1px solid var(--surface-3);
+    border-radius: 100px;
+    padding: 7px 16px;
+    font-size: 13px;
+    color: var(--ink-2);
+    font-weight: 500;
+  }
+
+  .skill-tag.primary {
+    background: var(--gold-pale);
+    border-color: var(--gold-light);
+    color: var(--gold);
+  }
+
+  /* PORTFOLIO */
+  .portfolio-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .portfolio-header {
+    background: var(--accent);
+    padding: 18px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .portfolio-header h3 {
+    font-family: var(--serif);
+    font-size: 17px;
+    color: #fff;
+  }
+
+  .portfolio-badge {
+    background: rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.9);
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 100px;
+    letter-spacing: 0.06em;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .portfolio-body {
+    padding: 24px 28px;
+  }
+
+  .portfolio-meta {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .portfolio-meta-item {
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+
+  .portfolio-meta-item strong {
+    display: block;
+    font-size: 13px;
+    color: var(--ink);
+    font-weight: 500;
+    margin-bottom: 2px;
+  }
+
+  .portfolio-desc {
+    font-size: 14px;
+    color: var(--ink-2);
+    line-height: 1.75;
+    border-left: 3px solid var(--gold-light);
+    padding-left: 16px;
+    margin-bottom: 16px;
+  }
+
+  .tools-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .tool-chip {
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: 500;
+  }
+
+  /* COVER LETTER */
+  .letter-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .letter-top {
+    background: var(--surface-2);
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .letter-top span {
+    font-size: 12px;
+    color: var(--ink-3);
+    font-style: italic;
+  }
+
+  .letter-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    color: var(--ink-3);
+  }
+
+  .letter-body {
+    padding: 28px 32px;
+    font-size: 14.5px;
+    line-height: 1.85;
+    color: var(--ink-2);
+    white-space: pre-wrap;
+  }
+
+  .letter-body .placeholder {
+    color: var(--gold);
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  /* TIPS */
+  .tip-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .tip-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .tip-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    background: var(--gold-pale);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 18px;
+  }
+
+  .tip-content h4 {
+    font-weight: 600;
+    font-size: 13.5px;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .tip-content p {
+    font-size: 12.5px;
+    color: var(--ink-3);
+    line-height: 1.5;
+  }
+
+  .tip-content .tip-val {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gold);
+    margin-top: 4px;
+  }
+
+  /* RATE BANNER */
+  .rate-banner {
+    background: var(--ink);
+    border-radius: 12px;
+    padding: 28px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .rate-banner h3 {
+    font-family: var(--serif);
+    font-size: 18px;
+    color: rgba(250,248,244,0.7);
+    margin-bottom: 6px;
+  }
+
+  .rate-num {
+    font-family: var(--serif);
+    font-size: 48px;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .rate-note {
+    font-size: 13px;
+    color: rgba(250,248,244,0.45);
+    margin-top: 6px;
+  }
+
+  .rate-side {
+    max-width: 340px;
+  }
+
+  .rate-side p {
+    font-size: 13.5px;
+    color: rgba(250,248,244,0.6);
+    line-height: 1.65;
+  }
+
+  .rate-side .rate-tip {
+    margin-top: 12px;
+    font-size: 12.5px;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 40px 0;
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 40px;
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+
+  @media (max-width: 600px) {
+    .header { padding: 36px 24px; }
+    .header h1 { font-size: 30px; }
+    .card, .bio-body, .portfolio-body, .letter-body { padding: 20px; }
+    .tip-row { grid-template-columns: 1fr; }
+    .rate-banner { flex-direction: column; }
+    .portfolio-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-eyebrow">Upwork Profile Kit · AI Video Creator</div>
+  <h1>Victoria<br><em>Ijezie</em></h1>
+  <div class="header-sub">
+    <span><span class="dot"></span> <strong>Specialty:</strong> AI Video Creation & Production</span>
+    <span><span class="dot"></span> <strong>Level:</strong> Rising Talent</span>
+    <span><span class="dot"></span> <strong>Rate:</strong> $45 / hr</span>
+    <span><span class="dot"></span> <strong>Sections:</strong> 6 deliverables</span>
+  </div>
+</div>
+
+<div class="page">
+
+  <!-- SECTION 1: TITLE -->
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">1</div>
+      <h2>Profile Title</h2>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Primary Title — Use This Exactly</div>
+      <div class="card-value">AI Video Creator | Ads · Short-Form · Spokesperson | HeyGen · Sora · ElevenLabs</div>
+    </div>
+
+    <div class="card" style="margin-top:12px;">
+      <div class="card-title">Specialized Profile Title (Create a Second Profile for this)</div>
+      <div class="card-value">AI Video Ads & Short-Form Content Creator | Meta · TikTok · YouTube</div>
+    </div>
+
+    <div class="card" style="margin-top:12px; background: var(--gold-pale); border-color: var(--gold-light);">
+      <div class="card-title" style="color: var(--gold);">Why This Works</div>
+      <p style="font-size:13.5px; color: var(--ink-2); line-height:1.7;">The title front-loads your niche (<strong>AI Video Creator</strong>), your service types (what clients search for), and the tool names Upwork's algorithm picks up. Clients posting AI video jobs scan titles in 2 seconds — this reads fast and signals expertise immediately.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 2: BIO -->
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">2</div>
+      <h2>Professional Overview (Full Bio)</h2>
+    </div>
+
+    <div class="bio-card">
+      <div class="bio-tag">Copy this verbatim into your Upwork Overview section · ~420 words</div>
+      <div class="bio-body">Your message doesn't just need to be seen — it needs to be <strong>heard, felt, and remembered.</strong>
+
+I create AI-powered videos that speak for your brand: product ads, social content, spokesperson videos, and educational explainers that are polished, fast to deliver, and built for real results.
+
+I work across the full AI video stack — <strong>HeyGen, Synthesia, Sora, Kling, Runway ML, Pika Labs, Google Veo 3, ElevenLabs, Canva AI, CapCut,</strong> and <strong>Adobe Premiere</strong> — which means I'm not locked into one tool. I pick the right combination for your specific goal and budget.
+
+<strong>What I create:</strong>
+✅ AI Spokesperson & Avatar Videos (perfect for brands, courses, and demos)
+✅ Video Ads & Marketing Content (optimized for Meta, TikTok, YouTube, LinkedIn)
+✅ Short-Form Social Videos (Reels, TikToks, Shorts — fast-paced, thumb-stopping)
+✅ Educational & Explainer Videos (crisp narration, motion, and clear messaging)
+✅ AI Voice-Over & Dubbing (multilingual voices via ElevenLabs)
+
+<strong>Here's what makes working with me different:</strong>
+I don't just generate videos — I think about your audience, your message, and what will actually convert or engage. Every project gets a clear script (if needed), clean visuals, professional pacing, and a final product that doesn't look like it was made with a free template.
+
+I'm fast. I communicate clearly. And I deliver what I promise — no surprises, no ghosting.
+
+<strong>My process is simple:</strong>
+→ You share your goal, audience, and any brand assets
+→ I send a brief or draft for your approval before the final render
+→ You receive a clean, export-ready video (MP4 or platform-specific format)
+→ Revisions included until you're happy
+
+Whether you're a solopreneur launching a product, a brand scaling your social media, or an educator building a course library — I'm here to make your content look like it came from a full production team.
+
+Clients come back because the videos <em>work.</em> Let's make yours.
+
+<strong>Ready to get started?</strong> Send me a message — tell me what you're building and I'll tell you exactly how I'd approach it.
+</div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: SKILLS -->
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">3</div>
+      <h2>Skills Tags (Add All 15)</h2>
+    </div>
+
+    <div class="card">
+      <p style="font-size:13px; color:var(--ink-3); margin-bottom:16px;">Gold tags = primary skills (add first). Gray tags = supporting skills. Upwork allows up to 15.</p>
+      <div class="skills-grid">
+        <span class="skill-tag primary">AI Video Creation</span>
+        <span class="skill-tag primary">Video Ads Production</span>
+        <span class="skill-tag primary">Short-Form Video Content</span>
+        <span class="skill-tag primary">AI Spokesperson Videos</span>
+        <span class="skill-tag primary">HeyGen</span>
+        <span class="skill-tag primary">ElevenLabs Voice Over</span>
+        <span class="skill-tag primary">Synthesia</span>
+        <span class="skill-tag">Runway ML</span>
+        <span class="skill-tag">Social Media Video</span>
+        <span class="skill-tag">Educational Video Production</span>
+        <span class="skill-tag">Marketing Video Production</span>
+        <span class="skill-tag">Video Editing</span>
+        <span class="skill-tag">CapCut</span>
+        <span class="skill-tag">Sora AI</span>
+        <span class="skill-tag">Google Veo 3</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: RATE -->
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">4</div>
+      <h2>Pricing Strategy</h2>
+    </div>
+
+    <div class="rate-banner">
+      <div>
+        <h3>Set your hourly rate at</h3>
+        <div class="rate-num">$45<span style="font-size:22px; color:rgba(184,130,42,0.6)">/hr</span></div>
+        <div class="rate-note">Raise to $65–75/hr after your first 5 reviews</div>
+      </div>
+      <div class="rate-side">
+        <p>$45/hr positions you as a skilled professional — not a cheap gig, not out of reach. AI video is a premium service and clients expect to pay for it. Too low and you attract low-budget clients who don't value quality.</p>
+        <div class="rate-tip">→ Always send fixed-price proposals. Use hourly only for ongoing retainer clients.</div>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:14px;">
+      <div class="card" style="text-align:center;">
+        <div class="card-title">Short video (15–60s)</div>
+        <div style="font-family:var(--serif); font-size:26px; color:var(--gold);">$80–150</div>
+        <p style="font-size:12px; color:var(--ink-3); margin-top:6px;">Per video fixed price</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div class="card-title">Ad / Explainer (1–3 min)</div>
+        <div style="font-family:var(--serif); font-size:26px; color:var(--gold);">$150–350</div>
+        <p style="font-size:12px; color:var(--ink-3); margin-top:6px;">Depends on complexity</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div class="card-title">5-Video Pack (Social)</div>
+        <div style="font-family:var(--serif); font-size:26px; color:var(--gold);">$300–500</div>
+        <p style="font-size:12px; color:var(--ink-3); margin-top:6px;">Bundle pricing</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: PORTFOLIO -->
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">5</div>
+      <h2>Portfolio Project Descriptions (3 Templates)</h2>
+    </div>
+
+    <p style="font-size:13.5px; color:var(--ink-3); margin-bottom:20px; line-height:1.6;">Add these to your <strong>Portfolio</strong> section with a thumbnail image or video screenshot. If you don't have live client work yet, create 3 sample/demo videos using these descriptions as your brief — then upload those.</p>
+
+    <div class="portfolio-card">
+      <div class="portfolio-header">
+        <h3>AI Spokesperson Video — Product Launch Ad</h3>
+        <span class="portfolio-badge">Ads & Marketing</span>
+      </div>
+      <div class="portfolio-body">
+        <div class="portfolio-meta">
+          <div class="portfolio-meta-item"><strong>Duration</strong>60 seconds</div>
+          <div class="portfolio-meta-item"><strong>Format</strong>MP4 · 9:16 & 16:9</div>
+          <div class="portfolio-meta-item"><strong>Platform</strong>Facebook / Instagram Ads</div>
+          <div class="portfolio-meta-item"><strong>Delivery</strong>72 hours</div>
+        </div>
+        <div class="portfolio-desc">Created a professional AI avatar spokesperson video for a wellness brand's new supplement launch. The brief called for a clean, trust-building presenter tone targeting women 30–50. Used HeyGen for the avatar, ElevenLabs for voice output, and CapCut for final cuts, captions, and brand color overlays. The client ran it as a Facebook and Instagram ad immediately after delivery — no reshoots required.</div>
+        <div class="tools-row">
+          <span class="tool-chip">HeyGen</span>
+          <span class="tool-chip">ElevenLabs</span>
+          <span class="tool-chip">CapCut</span>
+          <span class="tool-chip">Canva AI</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="portfolio-card" style="margin-top:16px;">
+      <div class="portfolio-header">
+        <h3>AI Explainer Video — Course Introduction Module</h3>
+        <span class="portfolio-badge">Educational</span>
+      </div>
+      <div class="portfolio-body">
+        <div class="portfolio-meta">
+          <div class="portfolio-meta-item"><strong>Duration</strong>3 minutes</div>
+          <div class="portfolio-meta-item"><strong>Format</strong>MP4 · 16:9</div>
+          <div class="portfolio-meta-item"><strong>Platform</strong>Online Course / LMS</div>
+          <div class="portfolio-meta-item"><strong>Delivery</strong>4 days</div>
+        </div>
+        <div class="portfolio-desc">Produced a full explainer video for an online educator launching a digital marketing course. Handled the full pipeline end-to-end: script writing, AI voiceover generation (ElevenLabs), motion visuals (Runway ML), on-screen text animation, and final assembly in Premiere. Designed specifically to reduce drop-off at the intro stage — the video opens with the student's pain point before introducing the course promise.</div>
+        <div class="tools-row">
+          <span class="tool-chip">Runway ML</span>
+          <span class="tool-chip">ElevenLabs</span>
+          <span class="tool-chip">Adobe Premiere</span>
+          <span class="tool-chip">Synthesia</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="portfolio-card" style="margin-top:16px;">
+      <div class="portfolio-header">
+        <h3>5-Video TikTok/Reels Pack — E-Commerce Brand</h3>
+        <span class="portfolio-badge">Short-Form Social</span>
+      </div>
+      <div class="portfolio-body">
+        <div class="portfolio-meta">
+          <div class="portfolio-meta-item"><strong>Quantity</strong>5 videos</div>
+          <div class="portfolio-meta-item"><strong>Duration</strong>15–30s each</div>
+          <div class="portfolio-meta-item"><strong>Format</strong>MP4 · 9:16 vertical</div>
+          <div class="portfolio-meta-item"><strong>Delivery</strong>5 days</div>
+        </div>
+        <div class="portfolio-desc">Delivered a pack of 5 short-form AI-generated videos for an e-commerce fashion brand's organic social strategy. Each video was optimized for TikTok and Instagram Reels — vertical format, thumb-stopping first 2 seconds, trending text overlays, and platform-native pacing. Used Sora for visual generation, ElevenLabs for voiceover, and CapCut for assembly, color grading, and captions. Client repurposed all 5 across TikTok, Reels, and YouTube Shorts.</div>
+        <div class="tools-row">
+          <span class="tool-chip">Sora</span>
+          <span class="tool-chip">Kling</span>
+          <span class="tool-chip">ElevenLabs</span>
+          <span class="tool-chip">CapCut</span>
+          <span class="tool-chip">Pika Labs</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 6: COVER LETTER -->
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">6</div>
+      <h2>Proposal / Cover Letter Template</h2>
+    </div>
+
+    <div class="letter-card">
+      <div class="letter-top">
+        <span class="letter-label">Master Template — Customize the highlighted parts per job</span>
+        <span>~250 words · Strong opener</span>
+      </div>
+      <div class="letter-body">Hi <span class="placeholder">[Client First Name]</span>,
+
+I just went through your post and I'm confident I can deliver exactly what you're looking for — and fast.
+
+I specialize in AI-generated video production: spokesperson and avatar videos, short-form ads, marketing content, and educational explainers. I work with the full stack — HeyGen, Sora, Runway ML, ElevenLabs, Synthesia, CapCut, and Google Veo 3 — so I pick the right combination for your specific goal, not just the easiest tool.
+
+For your project specifically:
+<span class="placeholder">→ [1–2 sentences connecting your service to their exact job post. E.g.: "You need a 60-second product ad that feels professional without hiring a production crew — this is exactly what I do. I'd use HeyGen for the spokesperson, ElevenLabs for a natural-sounding voiceover, and deliver it platform-ready for Meta ads."]</span>
+
+My process:
+→ You share your brief, brand assets, and any references
+→ I send a draft/preview before the final render so you're never surprised
+→ You receive a clean MP4 (or your preferred format) with revisions included
+
+Typical turnaround: <span class="placeholder">[48–72 hours / 3–5 days depending on scope]</span>.
+
+I've attached portfolio samples — happy to also create a 15-second test clip so you can see the quality before committing.
+
+Would love to get on a quick 15-minute call or just chat here to align on your vision.
+
+Looking forward to it,
+Victoria
+</div>
+    </div>
+  </div>
+
+  <!-- SECTION 7: SETTINGS TIPS -->
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">7</div>
+      <h2>Profile Settings & Optimization Tips</h2>
+    </div>
+
+    <div class="tip-row">
+      <div class="tip-item">
+        <div class="tip-icon">📸</div>
+        <div class="tip-content">
+          <h4>Profile Photo</h4>
+          <p>Professional headshot. Good natural lighting. Clean or blurred background. No filters. Look directly at the camera and smile — warmth builds trust.</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-icon">🎬</div>
+        <div class="tip-content">
+          <h4>Video Introduction</h4>
+          <p>Record a 60-second intro. Introduce yourself, say what you do, and show a clip of your work. This is a massive differentiator — very few freelancers use it.</p>
+          <div class="tip-val">Biggest unlock on your profile</div>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-icon">⏰</div>
+        <div class="tip-content">
+          <h4>Availability</h4>
+          <p>Set to "More than 30 hrs/week" to boost search visibility while you're building reviews. Switch to "As needed" after you have 5+ completed jobs.</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-icon">⚡</div>
+        <div class="tip-content">
+          <h4>Response Time</h4>
+          <p>Respond to all messages within 1–2 hours during your active window. Upwork shows your avg response time — a fast score boosts your ranking.</p>
+          <div class="tip-val">Target: under 2 hours</div>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-icon">🎯</div>
+        <div class="tip-content">
+          <h4>Job Success Score</h4>
+          <p>Your first 5 jobs are critical. Only take projects you're 100% confident on. Communicate throughout. Deliver early when possible. Ask for a review at the end.</p>
+          <div class="tip-val">Protect your JSS fiercely</div>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-icon">🏆</div>
+        <div class="tip-content">
+          <h4>Certifications</h4>
+          <p>Add any available certs to your profile — HeyGen has creator resources, Google offers AI/Gemini certificates. Even a Canva Design cert adds credibility.</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-icon">🔍</div>
+        <div class="tip-content">
+          <h4>Profile Visibility</h4>
+          <p>Set to "Public." Enable the Upwork Talent Scout option if prompted. Add your location as Nigeria — many clients actively filter by English-speaking countries so make sure English fluency is highlighted.</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-icon">📊</div>
+        <div class="tip-content">
+          <h4>Specialized Profiles</h4>
+          <p>Create a second specialized profile targeting "AI Video Ads for E-Commerce" with its own tailored title and bio. Upwork shows these separately in search results.</p>
+          <div class="tip-val">2 profiles = 2x search exposure</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="card" style="background: var(--gold-pale); border-color: var(--gold-light);">
+    <div class="card-title" style="color: var(--gold);">Final Checklist Before Going Live</div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px 24px; margin-top:12px;">
+      <div style="font-size:13.5px; color:var(--ink-2); padding:5px 0; border-bottom:1px solid var(--gold-light);">✔ Profile title added exactly as written</div>
+      <div style="font-size:13.5px; color:var(--ink-2); padding:5px 0; border-bottom:1px solid var(--gold-light);">✔ Overview bio pasted and formatted</div>
+      <div style="font-size:13.5px; color:var(--ink-2); padding:5px 0; border-bottom:1px solid var(--gold-light);">✔ All 15 skills tags added</div>
+      <div style="font-size:13.5px; color:var(--ink-2); padding:5px 0; border-bottom:1px solid var(--gold-light);">✔ Hourly rate set to $45/hr</div>
+      <div style="font-size:13.5px; color:var(--ink-2); padding:5px 0; border-bottom:1px solid var(--gold-light);">✔ 3 portfolio items uploaded with descriptions</div>
+      <div style="font-size:13.5px; color:var(--ink-2); padding:5px 0; border-bottom:1px solid var(--gold-light);">✔ Profile photo (clean headshot)</div>
+      <div style="font-size:13.5px; color:var(--ink-2); padding:5px 0; border-bottom:1px solid var(--gold-light);">✔ Video intro recorded and uploaded</div>
+      <div style="font-size:13.5px; color:var(--ink-2); padding:5px 0; border-bottom:1px solid var(--gold-light);">✔ Availability set to 30+ hrs/week</div>
+      <div style="font-size:13.5px; color:var(--ink-2); padding:5px 0; border-bottom:1px solid var(--gold-light);">✔ Cover letter template saved in Upwork drafts</div>
+      <div style="font-size:13.5px; color:var(--ink-2); padding:5px 0; border-bottom:1px solid var(--gold-light);">✔ Profile completion: 100%</div>
+    </div>
+  </div>
+
+  <div class="footer">Victoria Ijezie · Upwork Profile Kit · Built by Scaltron</div>
+
+</div>
+</body>
+</html>
